@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Result</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <h1>Conversion Result</h1>
+  
+  <p><%= amount %> <%= fromCurrency %> = <strong><%= convertedAmount %> <%= toCurrency %></strong></p>
+  <p>Exchange rate: 1 <%= fromCurrency %> = <%= rate %> <%= toCurrency %></p>
+
+  <button class ='exchange-button' onclick="window.location.href='/exchange-page'" >Convert Again</button>
+</body>
+</html>

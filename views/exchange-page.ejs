@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+      <div class="navbar">
+  <h1>CURRENCY CONVERTER</h1>
+  <ul>
+    <li><a href="/">HOME</a></li>
+    <li><a href="/rates">RATES</a></li>
+    <li><a href="/history">HISTORY</a></li>
+  </ul>
+</div>
+  <center>
+    <form action="/convert" method="POST">
+  <input type="number" name="amount" placeholder="Enter amount"/>
+  
+  <select name="fromCurrency">
+    <option value="" disabled selected>From</option>
+    <% for (const [currency, rate] of Object.entries(rates)) { %>
+      <option value="<%= currency %>"><%= currency %></option>
+    <% } %>
+  </select>
+
+  <select name="toCurrency">
+    <option value="" disabled selected>To</option>
+    <% for (const [currency, rate] of Object.entries(rates)) { %>
+      <option value="<%= currency %>"><%= currency %></option>
+    <% } %>
+  </select>
+
+  <button type="submit">Convert</button>
+</form>
+  </center>
+  </main>
+  <footer>
+    <center>2026 Copyrights Reserved</center>
+  </footer>
+</body>
+</html>
